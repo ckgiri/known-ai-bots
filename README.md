@@ -162,7 +162,7 @@ To detect, verify and block these bots from Node code, see [aicrawlers](https://
 
 ## Contributing
 
-Missing a bot, or found a mistake? [Open an issue](https://github.com/known-ai-bots/known-ai-bots/issues/new/choose) or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Missing a bot, or found a mistake? [Open an issue](https://github.com/ckgiri/known-ai-bots/issues/new/choose) or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Thanks
 

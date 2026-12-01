@@ -1,17 +1,19 @@
-// Builds the website (https://known-ai-bots.github.io) from bots.json into ../known-ai-bots.github.io:
+// Builds the website (https://ckgiri.github.io/known-ai-bots) from bots.json into _site:
 //   index.html         search, filters, User-Agent lookup and a robots.txt builder
 //   bots/<name>.html   one page per bot: who runs it, what it's for, how to block and verify it
 //   sitemap.xml, robots.txt, bots.json, schema.json, style.css, app.js, .nojekyll
-//   node scripts/site.mjs [output folder]
+//   node scripts/site.mjs [output folder]   (GitHub Actions publishes _site to GitHub Pages)
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
-const out = resolve(process.argv[2] ?? join(root, "..", "known-ai-bots.github.io"));
-const SITE = "https://known-ai-bots.github.io";
-const REPO = "https://github.com/known-ai-bots/known-ai-bots";
+const out = resolve(process.argv[2] ?? join(root, "_site"));
+const SITE = "https://ckgiri.github.io/known-ai-bots";
+// The site lives under this path, so every link starts with it.
+const BASE = "/known-ai-bots";
+const REPO = "https://github.com/ckgiri/known-ai-bots";
 
 const data = JSON.parse(readFileSync(join(root, "bots.json"), "utf8"));
 const bots = [...data.bots].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
@@ -44,19 +46,19 @@ const page = ({ title, description, path, body, scripts = "" }) => `<!doctype ht
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="${BASE}/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">🤖 Known AI Bots</a>
-  <nav><a href="/#list">List</a><a href="/#lookup">Lookup</a><a href="/#robots">robots.txt</a><a href="${REPO}">GitHub</a></nav>
+  <a class="brand" href="${BASE}/">🤖 Known AI Bots</a>
+  <nav><a href="${BASE}/#list">List</a><a href="${BASE}/#lookup">Lookup</a><a href="${BASE}/#robots">robots.txt</a><a href="${REPO}">GitHub</a></nav>
 </div></header>
 <main id="main" class="wrap">
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-  <p>${data.count} bots · updated ${esc(data.updated)} · <a href="${REPO}">Open source</a> (MIT) · <a href="/bots.json">bots.json</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Suggest a bot</a></p>
+  <p>${data.count} bots · updated ${esc(data.updated)} · <a href="${REPO}">Open source</a> (MIT) · <a href="${BASE}/bots.json">bots.json</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Suggest a bot</a></p>
   <p class="muted">Checked every week against the operators' IP-range files and the community <a href="https://github.com/ai-robots-txt/ai.robots.txt">ai.robots.txt</a> list.</p>
 </div></footer>
 ${scripts}
@@ -103,7 +105,7 @@ const index = page({
     <tbody>
       ${bots
         .map(
-          (b) => `<tr data-purpose="${b.purpose}" data-text="${esc(`${b.name} ${b.operator}`.toLowerCase())}"><td><a href="/bots/${slug(b.name)}.html">${esc(b.name)}</a>${b.robotsTxtOnly ? ' <span class="tag">robots.txt only</span>' : ""}</td><td>${esc(b.operator)}</td><td><span class="pill ${b.purpose}">${PURPOSE[b.purpose].label}</span></td><td>${{ yes: "Yes", no: "No", partial: "Partly" }[b.respectsRobotsTxt] ?? "–"}</td><td>${b.ipRanges ? "IP ranges" : b.reverseDns?.length ? "Reverse DNS" : "–"}</td></tr>`,
+          (b) => `<tr data-purpose="${b.purpose}" data-text="${esc(`${b.name} ${b.operator}`.toLowerCase())}"><td><a href="${BASE}/bots/${slug(b.name)}.html">${esc(b.name)}</a>${b.robotsTxtOnly ? ' <span class="tag">robots.txt only</span>' : ""}</td><td>${esc(b.operator)}</td><td><span class="pill ${b.purpose}">${PURPOSE[b.purpose].label}</span></td><td>${{ yes: "Yes", no: "No", partial: "Partly" }[b.respectsRobotsTxt] ?? "–"}</td><td>${b.ipRanges ? "IP ranges" : b.reverseDns?.length ? "Reverse DNS" : "–"}</td></tr>`,
         )
         .join("\n      ")}
     </tbody>
@@ -127,11 +129,11 @@ const index = page({
   <h2>Use the data</h2>
   <pre><code>curl ${SITE}/bots.json
 npm install known-ai-bots</code></pre>
-  <p class="muted">Free to use under the MIT license. Each bot has a <code>name</code>, <code>operator</code>, <code>purpose</code>, and, where known, <code>docs</code>, <code>respectsRobotsTxt</code>, <code>ipRanges</code> and <code>reverseDns</code>. See the <a href="/schema.json">schema</a>.</p>
+  <p class="muted">Free to use under the MIT license. Each bot has a <code>name</code>, <code>operator</code>, <code>purpose</code>, and, where known, <code>docs</code>, <code>respectsRobotsTxt</code>, <code>ipRanges</code> and <code>reverseDns</code>. See the <a href="${BASE}/schema.json">schema</a>.</p>
 </section>
 `,
   scripts: `<script type="application/json" id="data">${JSON.stringify(bots.map((b) => ({ n: b.name, o: b.operator, p: b.purpose, r: !!b.robotsTxtOnly, t: b.userAgentTokens ?? [] }))).replace(/</g, "\\u003c")}</script>
-<script src="/app.js" defer></script>`,
+<script src="${BASE}/app.js" defer></script>`,
 });
 
 const botPage = (b) => {
@@ -160,7 +162,7 @@ Disallow: /</code></pre>
     description: `${b.name} is run by ${b.operator} and ${purpose.text}. Whether it obeys robots.txt, how to block it, and how to verify it's real.`,
     path: `/bots/${slug(b.name)}.html`,
     body: `
-<p class="crumbs"><a href="/">Known AI Bots</a> › <a href="/#list">List</a></p>
+<p class="crumbs"><a href="${BASE}/">Known AI Bots</a> › <a href="${BASE}/#list">List</a></p>
 <h1>${esc(b.name)}</h1>
 <p class="lead">${esc(b.name)} is run by <strong>${esc(b.operator)}</strong>. It ${purpose.text}.</p>
 ${b.notes ? `<p class="note">${esc(b.notes)}</p>` : ""}
@@ -237,7 +239,7 @@ ua.addEventListener("input", () => {
   result.innerHTML = "";
   if (!bot) { result.textContent = "Not a known AI bot."; return; }
   const a = document.createElement("a");
-  a.href = "/bots/" + slug(bot.n) + ".html";
+  a.href = "bots/" + slug(bot.n) + ".html";
   a.textContent = bot.n;
   result.append(a, " · " + bot.o + " · " + LABEL[bot.p]);
 });
@@ -271,7 +273,7 @@ const build = () => {
   const block = boxes.filter((b) => b.checked).map((b) => b.value);
   const list = bots.filter((b) => block.includes(b.p));
   outEl.textContent = list.length
-    ? "# AI bots, from https://known-ai-bots.github.io\\n" + list.map((b) => "User-agent: " + b.n).join("\\n") + "\\nDisallow: /"
+    ? "# AI bots, from https://ckgiri.github.io/known-ai-bots\\n" + list.map((b) => "User-agent: " + b.n).join("\\n") + "\\nDisallow: /"
     : "# Nothing blocked";
 };
 for (const b of boxes) b.addEventListener("change", build);
@@ -290,7 +292,6 @@ for (const b of bots) writeFileSync(join(out, "bots", `${slug(b.name)}.html`), b
 writeFileSync(join(out, "style.css"), css);
 writeFileSync(join(out, "app.js"), js);
 writeFileSync(join(out, ".nojekyll"), "");
-writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(
   join(out, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...bots.map((b) => `/bots/${slug(b.name)}.html`)]

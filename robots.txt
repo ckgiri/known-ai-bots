@@ -1,4 +1,4 @@
-# Known AI Bots (https://github.com/known-ai-bots/known-ai-bots), updated 2026-12-02
+# Known AI Bots (https://github.com/ckgiri/known-ai-bots), updated 2026-12-02
 # Blocks every AI bot.
 User-agent: QwenBot
 User-agent: TongyiBot

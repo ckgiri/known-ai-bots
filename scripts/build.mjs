@@ -23,7 +23,7 @@ const bots = data.bots;
 const check = process.argv.includes("--check");
 
 const HEADER = (comment, what) =>
-  `${comment} Known AI Bots (https://github.com/known-ai-bots/known-ai-bots), updated ${data.updated}\n${comment} ${what}\n`;
+  `${comment} Known AI Bots (https://github.com/ckgiri/known-ai-bots), updated ${data.updated}\n${comment} ${what}\n`;
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // User-Agent tokens of bots that send one, longest first so longer names win.

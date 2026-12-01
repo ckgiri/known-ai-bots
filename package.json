@@ -17,13 +17,13 @@
   ],
   "license": "MIT",
   "author": "CK Giri <ckgdev@gmail.com>",
-  "homepage": "https://github.com/known-ai-bots/known-ai-bots#readme",
+  "homepage": "https://github.com/ckgiri/known-ai-bots#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/known-ai-bots/known-ai-bots.git"
+    "url": "git+https://github.com/ckgiri/known-ai-bots.git"
   },
   "bugs": {
-    "url": "https://github.com/known-ai-bots/known-ai-bots/issues"
+    "url": "https://github.com/ckgiri/known-ai-bots/issues"
   },
   "funding": "https://github.com/sponsors/ckgiri",
   "main": "./index.js",

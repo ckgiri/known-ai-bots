@@ -45,13 +45,13 @@ const page = ({ title, description, path, body, scripts = "" }) => `<!doctype ht
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<link rel="icon" href="${BASE}/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${BASE}/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="${BASE}/">🤖 Known AI Bots</a>
+  <a class="brand" href="${BASE}/"><img src="${BASE}/icon.svg" alt="" width="26" height="26"> Known AI Bots</a>
   <nav><a href="${BASE}/#list">List</a><a href="${BASE}/#lookup">Lookup</a><a href="${BASE}/#robots">robots.txt</a><a href="${REPO}">GitHub</a></nav>
 </div></header>
 <main id="main" class="wrap">
@@ -190,7 +190,7 @@ a{color:var(--accent)}.wrap{max-width:960px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .top{border-bottom:1px solid var(--line);background:var(--card)}.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
-.brand{font-weight:700;text-decoration:none;color:var(--fg)}nav{display:flex;flex-wrap:wrap;gap:14px}nav a{text-decoration:none}
+.brand{font-weight:700;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:8px}nav{display:flex;flex-wrap:wrap;gap:14px}nav a{text-decoration:none}
 h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin:32px 0 8px}h2{margin:0 0 8px;font-size:1.35rem}
 .lead{font-size:1.15rem;margin:0 0 16px}.muted{color:var(--muted)}
 .hero{padding:16px 0 8px}.stats{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0}
@@ -300,4 +300,5 @@ writeFileSync(
 );
 copyFileSync(join(root, "bots.json"), join(out, "bots.json"));
 copyFileSync(join(root, "schema.json"), join(out, "schema.json"));
+copyFileSync(join(root, "assets", "icon.svg"), join(out, "icon.svg"));
 console.log(`Site: ${bots.length + 1} pages written to ${out}`);

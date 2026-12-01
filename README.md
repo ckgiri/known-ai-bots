@@ -1,8 +1,32 @@
+<p align="center">
+  <a href="https://ckgiri.github.io/known-ai-bots/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ckgiri/known-ai-bots/main/assets/logo-dark.svg">
+      <img src="https://raw.githubusercontent.com/ckgiri/known-ai-bots/main/assets/logo.svg" alt="Known AI Bots" width="330">
+    </picture>
+  </a>
+</p>
+
 # Known AI Bots
 
 **An open list of known AI bots:** crawlers, AI search bots and agents, with who runs each one, what it's for, and how to verify it.
 
 Use it to block AI training and scraping, to keep the AI search bots that send you visitors, or to look up a bot you saw in your logs.
+
+[![npm version](https://img.shields.io/npm/v/known-ai-bots.svg)](https://www.npmjs.com/package/known-ai-bots)
+[![CI](https://github.com/ckgiri/known-ai-bots/actions/workflows/ci.yml/badge.svg)](https://github.com/ckgiri/known-ai-bots/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/known-ai-bots.svg)](https://github.com/ckgiri/known-ai-bots/blob/main/LICENSE)
+
+**Website: [ckgiri.github.io/known-ai-bots](https://ckgiri.github.io/known-ai-bots/)** · search the list, look up a User-Agent from your logs, and build a robots.txt.
+
+<p align="center">
+  <a href="https://ckgiri.github.io/known-ai-bots/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ckgiri/known-ai-bots/main/assets/screenshot-dark.png">
+      <img src="https://raw.githubusercontent.com/ckgiri/known-ai-bots/main/assets/screenshot.png" alt="The Known AI Bots website: 102 AI bots by purpose (29 AI training, 26 AI search, 26 user fetch, 21 other), a User-Agent lookup identifying GPTBot from OpenAI, and the searchable list" width="100%">
+    </picture>
+  </a>
+</p>
 
 | File | What it's for |
 |---|---|

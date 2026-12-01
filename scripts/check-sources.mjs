@@ -1,5 +1,5 @@
 // Weekly check that the list is still current. It reports:
-// - names in the community ai.robots.txt list that nobody has reviewed yet
+// - names in a community bot list that nobody has reviewed yet
 // - official IP-range files that stopped working
 //
 //   node scripts/check-sources.mjs                       print the report; exit code 1 if anything needs review
@@ -54,7 +54,7 @@ for (const c of aiCrawlers) {
 
 const lines = [];
 if (unseen.size) {
-  lines.push(`## New in the ai.robots.txt list (${unseen.size})`, "");
+  lines.push(`## New names in a community bot list (${unseen.size})`, "");
   lines.push("For each one: add it to `bots.json` with its purpose and documentation link, or leave it out. Then run `node scripts/check-sources.mjs --mark-reviewed`, update `updated`, and run `node scripts/build.mjs`.", "");
   lines.push("| Name | Operator | Function | Description |", "|---|---|---|---|");
   for (const { name, info } of unseen.values()) {

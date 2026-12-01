@@ -59,7 +59,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
   <p>${data.count} bots · updated ${esc(data.updated)} · <a href="${REPO}">Open source</a> (MIT) · <a href="${BASE}/bots.json">bots.json</a> · <a href="${REPO}/blob/main/CONTRIBUTING.md">Suggest a bot</a></p>
-  <p class="muted">Checked every week against the operators' IP-range files and the community <a href="https://github.com/ai-robots-txt/ai.robots.txt">ai.robots.txt</a> list.</p>
+  <p class="muted">Checked every week against the operators' documentation and IP-range files.</p>
 </div></footer>
 ${scripts}
 </body>

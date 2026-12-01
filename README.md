@@ -19,7 +19,7 @@ Use it to block AI training and scraping, to keep the AI search bots that send y
 - **Every bot has a purpose.** `training`, `search`, `user` or `other`, so you can block AI training without disappearing from ChatGPT search or Perplexity.
 - **Ways to verify.** Where an operator publishes them, each bot lists its official IP ranges or reverse-DNS names, so you can tell a real GPTBot from a scraper pretending to be one.
 - **No generic tokens.** Names like `Spider`, `Code` or `facebookexternalhit` would block ordinary tools and link previews, so they aren't on the list.
-- **Checked every week** against the operators' IP-range files and the community [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list. New names open an issue for review.
+- **Checked every week** against the operators' IP-range files and community bot lists. New names open an issue for review, and each one is checked against its operator's own documentation before it's added.
 
 ## Use the data
 
@@ -163,10 +163,6 @@ To detect, verify and block these bots from Node code, see [aicrawlers](https://
 ## Contributing
 
 Missing a bot, or found a mistake? [Open an issue](https://github.com/ckgiri/known-ai-bots/issues/new/choose) or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Thanks
-
-[ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) is the community list this one is checked against every week.
 
 ## License
 

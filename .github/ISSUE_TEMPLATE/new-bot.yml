@@ -1,0 +1,47 @@
+name: New AI bot
+description: Suggest a bot for the list
+title: "New bot: "
+labels: ["new bot"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Bot token
+      description: The exact name it uses in its User-Agent and robots.txt
+      placeholder: ExampleBot
+    validations:
+      required: true
+  - type: input
+    id: operator
+    attributes:
+      label: Operator
+      description: The company or project that runs it
+    validations:
+      required: true
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: Purpose
+      options:
+        - training (collects pages to train AI models)
+        - search (powers an AI search or answer product)
+        - user (fetches a page because a person asked an assistant or agent to)
+        - other / not documented
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation link
+      description: The operator's page about the bot, if there is one
+  - type: textarea
+    id: user-agent
+    attributes:
+      label: Example User-Agent
+      description: A full User-Agent string from your logs, if you have one
+      render: text
+  - type: input
+    id: verify
+    attributes:
+      label: IP ranges or reverse DNS
+      description: An official IP-range file or reverse-DNS hostnames, if the operator publishes them

@@ -1,0 +1,36 @@
+# Known AI Bots (https://github.com/known-ai-bots/known-ai-bots), updated 2026-12-01
+# Blocks AI training only. AI search bots and user fetches can still read the site.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: MistralAI-Training
+User-agent: xAI-Grok
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: DeepSeekBot
+User-agent: QwenBot
+User-agent: KimiBot
+User-agent: MoonshotBot
+User-agent: Hunyuan
+User-agent: ERNIEBot
+User-agent: YiBot
+User-agent: CCBot
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: Diffbot
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: Kangaroo Bot
+User-agent: img2dataset
+User-agent: LAIONDownloader
+User-agent: Cotoyogi
+User-agent: ICC-Crawler
+User-agent: omgili
+User-agent: Webzio-Extended
+Disallow: /

@@ -62,14 +62,15 @@ const table = () => {
     .map((b) => {
       const verify = b.ipRanges ? "IP ranges" : b.reverseDns?.length ? "reverse DNS" : "";
       const name = b.docs ? `[${b.name}](${b.docs})` : b.name;
-      return `| ${name} | ${b.operator} | ${PURPOSE[b.purpose]} | ${verify} | ${b.robotsTxtOnly ? "robots.txt only" : ""} |`;
+      const robots = { yes: "yes", no: "no", partial: "partly" }[b.respectsRobotsTxt] ?? "";
+      return `| ${name} | ${b.operator} | ${PURPOSE[b.purpose]} | ${robots} | ${verify} | ${b.robotsTxtOnly ? "robots.txt only" : ""} |`;
     });
   return [
     "<!-- bots:start -->",
-    `**${bots.length} bots**, updated ${data.updated}.`,
+    `**${bots.length} bots**, updated ${data.updated}. ${bots.filter((b) => b.docs).length} link to the operator's own documentation; the others are marked as undocumented.`,
     "",
-    "| Bot | Operator | Purpose | Verify by | Notes |",
-    "|---|---|---|---|---|",
+    "| Bot | Operator | Purpose | Obeys robots.txt | Verify by | Notes |",
+    "|---|---|---|---|---|---|",
     ...rows,
     "<!-- bots:end -->",
   ].join("\n");

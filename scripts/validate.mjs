@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 const data = JSON.parse(readFileSync(new URL("../bots.json", import.meta.url), "utf8"));
 const PURPOSES = ["training", "search", "user", "other"];
-const FIELDS = ["name", "operator", "purpose", "robotsTxtOnly", "userAgentTokens", "ipRanges", "reverseDns", "docs"];
+const FIELDS = ["name", "operator", "purpose", "robotsTxtOnly", "userAgentTokens", "ipRanges", "reverseDns", "docs", "respectsRobotsTxt", "verified", "signatureAgent", "notes"];
 const problems = [];
 const fail = (where, message) => problems.push(`${where}: ${message}`);
 
@@ -35,6 +35,10 @@ for (const [i, bot] of (data.bots ?? []).entries()) {
   }
   if (bot.ipRanges !== undefined && !isUrl(bot.ipRanges)) fail(where, "ipRanges must be a URL");
   if (bot.docs !== undefined && !isUrl(bot.docs)) fail(where, "docs must be a URL");
+  if (bot.signatureAgent !== undefined && !isUrl(bot.signatureAgent)) fail(where, "signatureAgent must be a URL");
+  if (bot.notes !== undefined && (typeof bot.notes !== "string" || bot.notes.length > 300)) fail(where, "notes must be text of at most 300 characters");
+  if (bot.respectsRobotsTxt !== undefined && !["yes", "no", "partial"].includes(bot.respectsRobotsTxt)) fail(where, "respectsRobotsTxt must be yes, no or partial");
+  if (bot.verified !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(bot.verified)) fail(where, "verified must be a date like 2026-12-02");
   if (bot.reverseDns !== undefined && (!Array.isArray(bot.reverseDns) || bot.reverseDns.some((d) => !/^[a-z0-9.-]+$/.test(d)))) {
     fail(where, "reverseDns must be a list of hostname suffixes");
   }

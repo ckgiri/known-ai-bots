@@ -1,6 +1,6 @@
 {
   "name": "known-ai-bots",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An open list of known AI bots: crawlers, AI search bots and agents, with who runs each one, what it is for, whether it obeys robots.txt, and how to verify it. Ready-made robots.txt files.",
   "keywords": [
     "ai-bots",
